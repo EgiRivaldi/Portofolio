@@ -2466,6 +2466,7 @@ main > section#credentials.cred-section {
   top: 12px;
   right: 12px;
   z-index: 3;
+  max-width: calc(100% - 24px);
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.84);
@@ -2475,9 +2476,12 @@ main > section#credentials.cred-section {
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
   color: #0f172a;
   font-family: var(--font-text);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   pointer-events: none;
 }
 [data-theme="dark"] .proj-card__badge {

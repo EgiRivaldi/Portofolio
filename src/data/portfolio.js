@@ -69,11 +69,11 @@ export const aboutData = {
 export const projectsData = [
   {
     id: 'scholarhub',
-    name: 'Website Sistem Informasi Beasiswa Politeknik Negeri Lampung',
+    name: 'ScholarHub POLINELA',
     title: 'Website Sistem Informasi Beasiswa Politeknik Negeri Lampung',
     summary:
       'Pengembangan website Sistem Informasi Beasiswa Politeknik Negeri Lampung sebagai pusat informasi program beasiswa yang terintegrasi. Dilengkapi fitur pencarian, kategorisasi beasiswa pemerintah dan nonpemerintah, filter status pendaftaran, serta publikasi pengumuman terbaru dengan antarmuka yang modern, informatif, dan intuitif untuk mempermudah mahasiswa dalam mengakses informasi beasiswa.',
-    category: 'Kampus / Institusi',
+    category: 'Information System / Full-Stack Web Application',
     stack: [
       'React',
       'Vite',
@@ -84,21 +84,82 @@ export const projectsData = [
       'Framer Motion',
       'REST API'
     ],
-    screenshot: 'projects/scholarhub-polinela.jpg',
+    screenshot: 'projects/scholarhub-polinela.png',
+    screenshotPos: 'top center',
     repoUrl: 'https://github.com/EgiRivaldi/ScholarHub_POLINELA',
-    demoUrl: null
+    demoUrl: 'https://beasiswapolinela.web.id/',
+    published: true
   },
   {
     id: 'lampungcraft',
     name: 'LampungCraft',
-    title: 'LampungCraft: Portal Katalog & Promosi UMKM Lampung',
+    title: 'LampungCraft — Portal Katalog & Promosi UMKM Lampung',
     summary:
-      'Portal promosi dan katalog produk UMKM lokal Lampung yang menata koleksi kriya tapis, olahan kopi, dan profil pengrajin daerah agar lebih mudah ditemukan dan dipesan pembeli.',
-    category: 'Website UMKM',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
-    screenshot: null,
-    repoUrl: null,
-    demoUrl: null
+      'Pengembangan sistem informasi berbasis web sebagai platform digital untuk memperkenalkan, mempromosikan, dan mengelola katalog produk UMKM lokal Lampung secara terintegrasi. Dilengkapi fitur katalog produk, filter kategori, profil UMKM, galeri, berita, serta dashboard administrator dengan antarmuka yang modern dan responsif untuk mendukung digitalisasi promosi produk lokal.',
+    category: 'Information System / Full-Stack Web Application',
+    stack: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'MySQL',
+      'JWT',
+      'Multer',
+      'REST API'
+    ],
+    screenshot: 'projects/lampungcraft.png',
+    screenshotPos: 'top center',
+    repoUrl: 'https://github.com/EgiRivaldi/LampungCraft',
+    demoUrl: null,
+    published: true
+  },
+  {
+    id: 'veloura',
+    name: 'VELOURA',
+    title: 'VELOURA — Aplikasi Mobile E-Commerce Ritel',
+    summary:
+      'Pengembangan aplikasi mobile e-commerce pada sektor ritel fashion wanita dengan konsep Click & Collect yang mengintegrasikan pengalaman belanja digital dengan pengambilan pesanan di toko fisik. Dirancang untuk mempermudah pengguna dalam menjelajahi produk dan melakukan pemesanan secara online melalui antarmuka yang modern, intuitif, dan berorientasi pada kenyamanan pengguna.',
+    category: 'Mobile Application / E-Commerce',
+    stack: [
+      'Flutter',
+      'Dart',
+      'Firebase Authentication',
+      'Riverpod',
+      'GoRouter',
+      'HTTP API',
+      'Laravel',
+      'MySQL'
+    ],
+    screenshot: 'projects/veloura.png',
+    screenshotPos: 'center center',
+    repoUrl: 'https://github.com/EgiRivaldi/VELOURA',
+    demoUrl: null,
+    published: true
+  },
+  {
+    id: 'portfolio',
+    name: 'Personal Portfolio',
+    title: 'Egi Rivaldi — Personal Portfolio Website',
+    summary:
+      'Pengembangan website portofolio personal sebagai platform personal branding yang mengintegrasikan profil profesional, teknologi, dokumentasi proyek, pengalaman organisasi, sertifikasi, serta informasi kontak. Menghadirkan antarmuka modern dan responsif dengan animasi interaktif, visualisasi tiga dimensi, serta dukungan light mode dan dark mode untuk memberikan pengalaman eksplorasi yang menarik.',
+    category: 'Personal Website / Frontend Development',
+    stack: [
+      'React',
+      'Vite',
+      'JavaScript',
+      'CSS3',
+      'Three.js',
+      'React Three Fiber',
+      'React Three Drei',
+      'Rapier'
+    ],
+    screenshot: 'projects/egi-rivaldi-portfolio.png',
+    screenshotPos: 'top center',
+    repoUrl: 'https://github.com/EgiRivaldi/Portofolio',
+    demoUrl: 'https://egirivaldi.web.id/',
+    isSelfSite: true,
+    published: true
   },
   {
     id: 'aquaadapt',
@@ -109,20 +170,10 @@ export const projectsData = [
     category: 'AI & IoT Web',
     stack: ['ESP32', 'Arduino', 'IoT Sensor', 'Web Dashboard', 'SQL'],
     screenshot: null,
+    screenshotPos: 'top center',
     repoUrl: null,
-    demoUrl: null
-  },
-  {
-    id: 'twinslady',
-    name: 'Twinslady Kedaton',
-    title: 'Twinslady Kedaton: Aplikasi Mobile E-Commerce Ritel',
-    summary:
-      'Aplikasi e-commerce berbasis mobile untuk penjualan tas, sepatu, sandal, dan dompet pada Toko Twinslady Kedaton lengkap dengan katalog varian dan keranjang pesanan.',
-    category: 'Mobile App',
-    stack: ['Flutter', 'Dart', 'REST API', 'MySQL'],
-    screenshot: null,
-    repoUrl: null,
-    demoUrl: null
+    demoUrl: null,
+    published: false
   }
 ];
 

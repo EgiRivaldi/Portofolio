@@ -172,7 +172,7 @@ function ProjectMockVisual({ projectId }) {
   return (
     <div className="ui ui-panel mock-card">
       <div className="mock-bar">
-        <span className="mock-title">Twinslady Kedaton · Mobile</span>
+        <span className="mock-title">VELOURA · Mobile</span>
         <span className="mock-chip">Keranjang (3)</span>
       </div>
       <div className="mock-rows">
@@ -792,7 +792,9 @@ export default function App() {
             </h2>
 
             <div className="proj-grid">
-              {projectsData.map((proj) => (
+              {projectsData
+                .filter((proj) => proj.published !== false)
+                .map((proj) => (
                 <article key={proj.id} className="proj-card">
                   <div className="proj-card__media">
                     <span className="proj-card__badge">{proj.category}</span>
@@ -816,6 +818,11 @@ export default function App() {
                           alt={`Tangkapan layar ${proj.title}`}
                           width="800"
                           height="500"
+                          style={
+                            proj.screenshotPos
+                              ? { objectPosition: proj.screenshotPos }
+                              : undefined
+                          }
                           loading="lazy"
                         />
                         <span className="proj-card__zoom" aria-hidden="true">
@@ -897,6 +904,11 @@ export default function App() {
                           href={proj.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          title={
+                            proj.isSelfSite
+                              ? `Buka ${proj.demoUrl} di tab baru`
+                              : `Kunjungi Live Website ${proj.name}`
+                          }
                         >
                           <svg
                             width="15"
@@ -913,7 +925,7 @@ export default function App() {
                             <polyline points="15 3 21 3 21 9" />
                             <line x1="10" y1="14" x2="21" y2="3" />
                           </svg>
-                          Kunjungi Demo
+                          Live Website
                         </a>
                       )}
                     </div>
@@ -1654,10 +1666,12 @@ export default function App() {
                 <h3>Proyek</h3>
                 <ul>
                   <li>
-                    <a href="#unggulan">ScholarHub</a>
+                    <a href="#proyek">ScholarHub POLINELA</a>
                   </li>
                   <li>
-                    <a href="#proyek">4 Studi Kasus</a>
+                    <a href="#proyek">
+                      {projectsData.filter((p) => p.published !== false).length} Proyek Pilihan
+                    </a>
                   </li>
                 </ul>
               </div>
@@ -1778,7 +1792,7 @@ export default function App() {
           <img
             id="project-lightbox-img"
             className="proj-lightbox__img"
-            src={lightbox ? lightbox.src : 'projects/scholarhub-polinela.jpg'}
+            src={lightbox ? lightbox.src : 'projects/scholarhub-polinela.png'}
             alt={lightbox ? lightbox.title : ''}
           />
         </div>
