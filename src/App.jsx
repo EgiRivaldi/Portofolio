@@ -527,23 +527,60 @@ export default function App() {
                   card3DReady ? ' is-3d-ready' : ''
                 }`}
               >
-                {/* Static full-photo ID card poster: instant LCP, scripts-off safe, WebGL fallback */}
+                {/* Instant 3-lanyard visual preview: matches 3D layout from 0ms, zero freeze jump */}
                 <div className="id-poster" aria-hidden={card3DReady ? 'true' : undefined}>
-                  <div className="id-poster__strap" aria-hidden="true" />
-                  <div className="id-poster__clip" aria-hidden="true" />
-                  <div className="id-poster__card">
-                    <img
-                      className="id-poster__photo"
-                      src="images/egi-rivaldi-poster.jpg"
-                      srcSet="images/egi-rivaldi-poster-sm.jpg 136w, images/egi-rivaldi-poster.jpg 352w"
-                      sizes="(max-width: 639px) 160px, 268px"
-                      alt="Potret formal Egi Rivaldi mengenakan jas biru tua"
-                      width="268"
-                      height="368"
-                      fetchPriority="high"
-                      data-source="client"
-                      data-subject="Egi Rivaldi"
-                    />
+                  <div className="id-poster__trio">
+                    {/* Left background blurred lanyard */}
+                    <div className="id-poster__unit id-poster__unit--left" aria-hidden="true">
+                      <div className="id-poster__strap id-poster__strap--left" />
+                      <div className="id-poster__clip id-poster__clip--sm" />
+                      <div className="id-poster__card id-poster__card--side">
+                        <img
+                          className="id-poster__side-img"
+                          src="images/idcard-back-pointer.jpg"
+                          alt=""
+                          width="175"
+                          height="276"
+                          fetchPriority="high"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Right background blurred lanyard */}
+                    <div className="id-poster__unit id-poster__unit--right" aria-hidden="true">
+                      <div className="id-poster__strap id-poster__strap--right" />
+                      <div className="id-poster__clip id-poster__clip--sm" />
+                      <div className="id-poster__card id-poster__card--side">
+                        <img
+                          className="id-poster__side-img"
+                          src="images/idcard-back-hmj.jpg"
+                          alt=""
+                          width="175"
+                          height="276"
+                          fetchPriority="high"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Center sharp foreground lanyard */}
+                    <div className="id-poster__unit id-poster__unit--main">
+                      <div className="id-poster__strap" aria-hidden="true" />
+                      <div className="id-poster__clip" aria-hidden="true" />
+                      <div className="id-poster__card">
+                        <img
+                          className="id-poster__photo"
+                          src="images/egi-rivaldi-poster.jpg"
+                          srcSet="images/egi-rivaldi-poster-sm.jpg 136w, images/egi-rivaldi-poster.jpg 352w"
+                          sizes="(max-width: 639px) 180px, 268px"
+                          alt="Potret formal Egi Rivaldi mengenakan jas biru tua"
+                          width="268"
+                          height="368"
+                          fetchPriority="high"
+                          data-source="client"
+                          data-subject="Egi Rivaldi"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
 

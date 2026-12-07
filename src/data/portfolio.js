@@ -52,15 +52,15 @@ export const aboutData = {
       institution: 'Politeknik Negeri Lampung',
       subtitle: 'D3 - Manajemen Informatika',
       period: '2024 - Sekarang',
-      logo: null,
+      logo: 'images/edu/logo-polinela.png',
       monogram: 'PNL'
     },
     {
       id: 'smks-yp96',
       institution: 'SMKS YP 96 Bukit Kemuning',
-      subtitle: 'Sekolah Menengah Kejuruan - Teknik Komputer dan Jaringan',
+      subtitle: 'Teknik Jaringan dan Komputer',
       period: '2021 - 2024',
-      logo: null,
+      logo: 'images/edu/logo-smks-yp96.jpg',
       monogram: 'YP96'
     }
   ]
@@ -475,6 +475,18 @@ export const journeyTabs = [
 ];
 
 export const certificatesData = [
+  {
+    id: 'uti-smart-device-3rd-winner',
+    category: 'Prestasi Nasional',
+    date: '28 November 2026',
+    title: 'Juara 3 Lomba Smart Device (Gebyar Mahasiswa FTIK 2026)',
+    issuer: 'Fakultas Teknik dan Ilmu Komputer, Universitas Teknokrat Indonesia',
+    credentialId: '546/UTI/FTIK/B.1.2/XI/2026',
+    description:
+      'Meraih Juara 3 pada Lomba Smart Device dalam rangka Gebyar Mahasiswa Fakultas Teknik dan Ilmu Komputer (FTIK) Universitas Teknokrat Indonesia Tahun 2026, ajang kompetisi tingkat nasional untuk mengembangkan potensi dan prestasi mahasiswa.',
+    image: 'images/certificates/cert-uti-smart-device-3rd-winner.jpg',
+    verifyUrl: null
+  },
   {
     id: 'itechno-3rd-winner',
     category: 'Prestasi Nasional',

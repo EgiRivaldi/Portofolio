@@ -1,18 +1,28 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-const LazyHeroCard3D = lazy(() => import('./components/HeroCard3D.jsx'));
+const hero3DModulePromise =
+  typeof window !== 'undefined' &&
+  !(
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+    ? import('./components/HeroCard3D.jsx')
+    : null;
+
+const LazyHeroCard3D = lazy(
+  () => hero3DModulePromise || import('./components/HeroCard3D.jsx')
+);
 
 function Hero3DIsland({ portraitSrc, stageEl }) {
-  const [canMount, setCanMount] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const reduced =
+  const [canMount] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return !(
       window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) setCanMount(true);
-  }, []);
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  });
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!stageEl) return;

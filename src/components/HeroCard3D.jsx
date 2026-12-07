@@ -632,8 +632,8 @@ export default function HeroCard3D({ portraitSrc, onReady }) {
           let height = 1;
           let isDesktop = window.innerWidth >= 1024;
           const fovRad = (25 * Math.PI) / 180;
-          const camZ = 13.0;
-          const camY = 0.0;
+          let camZ = 13.0;
+          let camY = 0.0;
 
           const computeAnchorX = () => {
             if (!heroEl || !stageEl) return 0;
@@ -663,6 +663,8 @@ export default function HeroCard3D({ portraitSrc, onReady }) {
               container.style.height = `${heroRect.height}px`;
               width = Math.max(heroRect.width, 300);
               height = Math.max(heroRect.height, 240);
+              camZ = 13.0;
+              camY = 0.0;
               anchorX = computeAnchorX();
             } else {
               container.style.left = '0px';
@@ -672,7 +674,11 @@ export default function HeroCard3D({ portraitSrc, onReady }) {
               container.style.width = '100%';
               container.style.height = '100%';
               width = Math.max(container.clientWidth, 300);
-              height = Math.max(container.clientHeight, 240);
+              height = Math.max(container.clientHeight, 300);
+              const aspect = width / height;
+              const tanHalf = Math.tan(fovRad / 2);
+              camZ = Math.max(12.2, Math.min(16.8, 2.32 / (tanHalf * Math.max(aspect, 0.68))));
+              camY = 0.18;
               anchorX = 0;
             }
             canvas.width = Math.round(width * dpr);
@@ -1110,7 +1116,7 @@ export default function HeroCard3D({ portraitSrc, onReady }) {
             gl.uniformMatrix4fv(loc.uProjView, false, projView);
 
             const ident = mat4Identity();
-            const listToDraw = isDesktop ? renderChains : [mainChain];
+            const listToDraw = renderChains;
 
             for (let i = 0; i < listToDraw.length; i++) {
               const chain = listToDraw[i];
@@ -1266,7 +1272,7 @@ export default function HeroCard3D({ portraitSrc, onReady }) {
           };
 
           const findHitChain = (clientX, clientY) => {
-            const list = isDesktop ? hitChains : [mainChain];
+            const list = hitChains;
             for (let i = 0; i < list.length; i++) {
               const chain = list[i];
               const cp = chain.cardBody.translation();
